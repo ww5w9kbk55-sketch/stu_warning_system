@@ -180,18 +180,40 @@ def _entity_exact(doc, question, intent):
     return 0.0
 
 
-def _term_hit(doc, question):
-    text = _norm(doc.get("text"))
-    names = set(str(a) for a in (doc.get("aliases") or []) if str(a).strip())
-    hit = total = 0
+_CACHE_Q = None
+_CACHE_TERMS = None
+
+
+def _mentioned_terms(question):
+    """问题里出现了哪些术语；问题级计算一次，候选循环复用。
+
+    原 _term_hit 会对每个候选片段重复做 120 术语 × 3 写法的匹配，
+    而“问题里出现哪些术语”与候选无关。这里只缓存最近一个问题的
+    结果，语义与原实现完全一致（同问同分）。
+    """
+    global _CACHE_Q, _CACHE_TERMS
+    if _CACHE_Q == question:
+        return _CACHE_TERMS
+    got = []
     for zh, en, abbr in _terms():
         surfaces = [s for s in (zh, en, abbr) if s]
-        if not any(_mention(s, question) for s in surfaces):
-            continue
-        total += 1
+        if any(_mention(s, question) for s in surfaces):
+            got.append((zh, en, abbr, surfaces))
+    _CACHE_Q, _CACHE_TERMS = question, got
+    return got
+
+
+def _term_hit(doc, question):
+    mentioned = _mentioned_terms(question)
+    if not mentioned:
+        return 0.0
+    text = _norm(doc.get("text"))
+    names = set(str(a) for a in (doc.get("aliases") or []) if str(a).strip())
+    hit = 0
+    for zh, en, abbr, surfaces in mentioned:
         if any(s in names or s in text for s in surfaces) or _mention(zh, text):
             hit += 1
-    return hit / float(total) if total else 0.0
+    return hit / float(len(mentioned))
 
 
 def features_for(doc, cand, intent, question):

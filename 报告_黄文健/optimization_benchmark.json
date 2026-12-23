@@ -1,0 +1,24 @@
+{
+  "n": 180,
+  "identical_outputs": true,
+  "baseline_digest": "05000b5017bb4aebe52ac0145ef142412d121b83c19905880e98892e7f30bdce",
+  "optimized_digest": "05000b5017bb4aebe52ac0145ef142412d121b83c19905880e98892e7f30bdce",
+  "baseline": {
+    "mean_ms": 100.657,
+    "median_ms": 107.909,
+    "p95_ms": 135.08,
+    "total_s": 18.118,
+    "throughput_qps": 9.93
+  },
+  "optimized": {
+    "mean_ms": 22.953,
+    "median_ms": 25.671,
+    "p95_ms": 29.959,
+    "total_s": 4.131,
+    "throughput_qps": 43.57
+  },
+  "speedup_median": 4.2,
+  "speedup_mean": 4.39,
+  "terms": 120,
+  "note": "同一 Context 配置（seed=7, inject_rate=0.15, mock），只替换 _term_hit 的实现。"
+}

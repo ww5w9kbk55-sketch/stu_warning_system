@@ -1,0 +1,50 @@
+{
+  "env": {
+    "python": "3.9.13",
+    "platform": "Windows-10-10.0.22000-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "test_n": 180,
+    "source": "mock",
+    "k": 3,
+    "seed": 7,
+    "inject_rate": 0.15
+  },
+  "cold_build_s": 2.9485,
+  "modes": [
+    {
+      "mode": "B",
+      "n": 180,
+      "total_s": 1.9239,
+      "throughput_qps": 93.56,
+      "mean_ms": 10.687,
+      "median_ms": 10.894,
+      "p95_ms": 17.925,
+      "min_ms": 2.468,
+      "max_ms": 29.129
+    },
+    {
+      "mode": "C",
+      "n": 180,
+      "total_s": 41.5399,
+      "throughput_qps": 4.33,
+      "mean_ms": 230.775,
+      "median_ms": 251.418,
+      "p95_ms": 371.079,
+      "min_ms": 37.655,
+      "max_ms": 423.904
+    }
+  ],
+  "desk_4424": {
+    "n": 4424,
+    "total_s": 0.2978,
+    "per_student_ms": 0.06732,
+    "levels": {
+      "ORANGE": 229,
+      "NORMAL": 1609,
+      "YELLOW": 295,
+      "RED": 1892,
+      "BLUE": 399
+    }
+  }
+}

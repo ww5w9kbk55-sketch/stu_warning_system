@@ -1,0 +1,22 @@
+{
+  "n": 180,
+  "prompt": "test 180, mock, k=3, seed=7, inject_rate=0.15",
+  "B": {
+    "mean_ms": 10.33,
+    "median_ms": 11.26,
+    "p95_ms": 15.5,
+    "throughput_qps": 96.79
+  },
+  "C_before": {
+    "mean_ms": 101.91,
+    "median_ms": 108.56,
+    "p95_ms": 137.57,
+    "throughput_qps": 9.81
+  },
+  "C_after": {
+    "mean_ms": 24.23,
+    "median_ms": 26.8,
+    "p95_ms": 34.09,
+    "throughput_qps": 41.27
+  }
+}
