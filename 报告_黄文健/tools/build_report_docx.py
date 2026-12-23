@@ -172,7 +172,7 @@ B(("p", "最终系统的搜索不是“找一条路径”，而是“补一组�
 B(("h2", "3.8 时延瓶颈与问题级词项缓存"))
 B(("p", "性能分析发现，C 组的耗时并不平均：在 60 道测试题的 cProfile 中，rerank.rank 的累计时间约为 8.1 秒（总时间 9.3 秒），其中 _mention 被调用约 118 万次。原因在 _term_hit：它把 120 个术语的三种写法对每个候选片段逐一匹配，而“问题里出现了哪些术语”是问题级信息，却被放在了候选循环内部；ASCII 名称还要在每次调用时重新转义、编译正则。"))
 B(("p", "优化不改变模型与判定逻辑：先对每个问题计算一次“问题中出现的术语”列表，再在候选循环里只用这个列表做命中判断。该改动等价于原函数，只是把问题级匹配从“每个候选都做”变成“每个问题做一次”。在 180 道测试题上，优化前后的答案、引用、门判决、BN 概率、幻觉分和重排特征摘要逐位一致；同一轮次测得 B 组中位时延 11.26 毫秒、C 组未优化 108.56 毫秒、优化后 26.80 毫秒，平均时延从 101.91 降到 24.23 毫秒，P95 从 137.57 降到 34.09 毫秒，吞吐从 9.81 题/秒升到 41.27 题/秒。C 组优化后仍约为 B 组的 2.4 倍，这部分是双塔、文档图、重排、D-S 门与校验的固定成本；换来的是可追溯性。补丁与基准脚本随提交包提供。"))
-B(("p", "为了避免与小组主仓库的结果混在一起，本报告的优化在评测副本上完成并做了输出比对；主仓库保留原基线，便于复现组内报告。这个优化是系统层面的微优化，不是算法创新，但它展示了系统型研究的价值：同一条流水线，工程实现方式不同，延迟可以差出数倍，而答案不变。"))
+B(("p", "为了避免与小组共享主仓库的结果混在一起，本报告的优化先在评测副本上完成并做了输出比对，随后应用到个人 fork；小组共享主仓库保留原基线，便于复现组内报告。这个优化是系统层面的微优化，不是算法创新，但它展示了系统型研究的价值：同一条流水线，工程实现方式不同，延迟可以差出数倍，而答案不变。"))
 
 B(("h1", "四、系统评测与结果分析"))
 B(("h2", "4.1 评测设置"))
@@ -313,19 +313,19 @@ def fill_table6():
             r[2] = _num(((data.get("agreement") or {}).get("C") or {}).get("fleiss_kappa_binary_correct"), "%.3f")
             r[3] = "—"
 REFS = [
-    "[1] Lewis P, Perez E, Piktus A, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]. NeurIPS, 2020: 9459–9474.",
-    "[2] Karpukhin V, Oğuz B, Min S, et al. Dense passage retrieval for open-domain question answering[C]. EMNLP, 2020: 6769–6781.",
-    "[3] Robertson S, Zaragoza H. The probabilistic relevance framework: BM25 and beyond[J]. Foundations and Trends in Information Retrieval, 2009, 3(4): 333–389.",
-    "[4] Dempster A P. A generalization of Bayesian inference[J]. Journal of the Royal Statistical Society: Series B, 1968, 30(2): 205–247.",
+    "[1] Lewis P, Perez E, Piktus A, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]. NeurIPS, 2020: 9459–9474. arXiv:2005.11401.",
+    "[2] Karpukhin V, Oğuz B, Min S, et al. Dense passage retrieval for open-domain question answering[C]. EMNLP, 2020: 6769–6781. DOI: 10.18653/v1/2020.emnlp-main.550.",
+    "[3] Robertson S, Zaragoza H. The probabilistic relevance framework: BM25 and beyond[J]. Foundations and Trends in Information Retrieval, 2009, 3(4): 333–389. DOI: 10.1561/1500000019.",
+    "[4] Dempster A P. A generalization of Bayesian inference[J]. Journal of the Royal Statistical Society: Series B, 1968, 30(2): 205–232. DOI: 10.1111/j.2517-6161.1968.tb00722.x.",
     "[5] Shafer G. A mathematical theory of evidence[M]. Princeton: Princeton University Press, 1976.",
-    "[6] Ji Z, Lee N, Frieske R, et al. Survey of hallucination in natural language generation[J]. ACM Computing Surveys, 2023, 55(12): 1–38.",
-    "[7] Asai A, Wu Z, Wang Y, et al. Self-RAG: Learning to retrieve, generate, and critique through self-reflection[C]. ICLR, 2024.",
-    "[8] Min S, Krishna K, Lyu X, et al. FActScore: Fine-grained atomic evaluation of factual precision in long form text generation[C]. EMNLP, 2023: 12076–12100.",
-    "[9] Realinho V, Vieira Martins M, Machado J, et al. Predicting student dropout and academic success[J]. Data, 2022, 7(11): 146.",
-    "[10] Howard E, Meehan M, Parnell A. Contrasting prediction methods for early warning systems at undergraduate level[J]. The Internet and Higher Education, 2018, 37: 41–50.",
-    "[11] Fleiss J L. Measuring nominal scale agreement among many raters[J]. Psychological Bulletin, 1971, 76(5): 378–382.",
+    "[6] Ji Z, Lee N, Frieske R, et al. Survey of hallucination in natural language generation[J]. ACM Computing Surveys, 2023, 55(12): Article 248. DOI: 10.1145/3571730.",
+    "[7] Asai A, Wu Z, Wang Y, et al. Self-RAG: Learning to retrieve, generate, and critique through self-reflection[C]. ICLR, 2024. arXiv:2310.11511.",
+    "[8] Min S, Krishna K, Lyu X, et al. FActScore: Fine-grained atomic evaluation of factual precision in long form text generation[C]. EMNLP, 2023: 12076–12100. DOI: 10.18653/v1/2023.emnlp-main.741.",
+    "[9] Realinho V, Machado J, Baptista L M T, et al. Predicting student dropout and academic success[J]. Data, 2022, 7(11): 146. DOI: 10.3390/data7110146.",
+    "[10] Howard E, Meehan M, Parnell A. Contrasting prediction methods for early warning systems at undergraduate level[J]. The Internet and Higher Education, 2018, 37: 66–75. DOI: 10.1016/j.iheduc.2018.02.001.",
+    "[11] Fleiss J L. Measuring nominal scale agreement among many raters[J]. Psychological Bulletin, 1971, 76(5): 378–382. DOI: 10.1037/h0031619.",
     "[12] Sculley D, Holt G, Golovin D, et al. Hidden technical debt in machine learning systems[C]. NeurIPS, 2015: 2503–2511.",
-    "[13] Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding[EB/OL]. arXiv:1807.03748, 2018.",
+    "[13] van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding[EB/OL]. arXiv:1807.03748, 2018.",
     "[14] 黄文健. 学业预警系统（课程项目个人仓库，fork 自小组项目）[EB/OL]. https://github.com/ww5w9kbk55-sketch/stu_warning_system, 2026.",
 ]
 
