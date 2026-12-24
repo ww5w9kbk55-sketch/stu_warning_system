@@ -6,6 +6,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `202425710213_黄文健_面向低资源学业预警的可验证检索增强推理系统.docx/.pdf` | **最终版**：18 页，6 表 5 图，7860 个汉字；含表 6 与图 5 人工盲评结果 |
+| `202425710213_黄文健_系统DEMO.mp4` | 59.42 秒系统演示视频（≤60 秒要求） |
 | `human_eval/` | 3 份已填盲评表、答案键、抽样清单、`summary.json`、`summary.md`、`fig_human_eval.png` |
 | `figures/fig_architecture.png` | 图 1 系统总体架构 |
 | `figures/ui_ask.png` / `ui_runs.png` | 图 2、图 3 系统界面截图 |
